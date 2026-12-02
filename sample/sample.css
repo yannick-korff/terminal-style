@@ -1,0 +1,70 @@
+/* Layout of the sample page only. The cards use terminal.css alone. */
+.intro {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 10px 12px 0;
+}
+
+.themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    max-width: 1600px;
+    margin: 10px auto 0;
+}
+
+.theme {
+    padding: 0 12px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.theme[data-theme="light"] {
+    color-scheme: light;
+}
+
+.theme[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+.cards {
+    display: grid;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+/* Moves the circle from the empty page into the card. */
+.loading-preview {
+    position: relative;
+    height: 9rem;
+    --blazor-load-percentage: 60%;
+    --blazor-load-percentage-text: "60%";
+}
+
+.loading-preview .loading-progress {
+    inset: 0 0 auto 0;
+}
+
+.loading-preview .loading-progress-text {
+    inset: 3.25rem 0 auto 0.2rem;
+}
+
+.contrast-table {
+    border-collapse: collapse;
+}
+
+.contrast-table th,
+.contrast-table td {
+    padding: 1px 12px 1px 0;
+    border-top: 1px dotted var(--line);
+    text-align: left;
+    font-weight: 400;
+}
+
+.contrast-table th {
+    color: var(--muted);
+}
+
+.contrast-too-low {
+    color: var(--error);
+    font-weight: 700;
+}

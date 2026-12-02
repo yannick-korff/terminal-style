@@ -1,0 +1,379 @@
+/*
+ * Terminal style v1, shared by several Blazor apps. See README.md.
+ * The public variables in :root and the classes in README.md are the interface. Rules for changes: see README.md.
+ * Contrast (WCAG AA): text at least 4.5:1, borders of fields and buttons at least 3:1, in both themes.
+ */
+
+/*
+ * All rules lie in this layer. Rules of an app outside any layer win over them, whatever their specificity.
+ * So the selectors in here can change without breaking an app.
+ */
+@layer terminal-style {
+    /* ---------- Colors and font ---------- */
+
+    :root {
+        color-scheme: light dark;
+        --background: #f4f4f2;
+        --card: #fbfbfa;
+        --text: #1c1c1c;
+        --muted: #6b6b6b;
+        --line: #d6d6d2;
+        --control-border: #8a8a85;
+        --accent: #0a7d32;
+        --highlight: #e6f2e9;
+        --error: #b3261e;
+        --warning: #9a5700;
+        --mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Only on screens, so printing keeps the light colors. */
+    @media screen and (prefers-color-scheme: dark) {
+        :root {
+            --background: #0d0f0e;
+            --card: #121514;
+            --text: #d7dcd8;
+            --muted: #868e88;
+            --line: #262b28;
+            --control-border: #5c655f;
+            --accent: #4ade80;
+            --highlight: #16241b;
+            --error: #ff7b72;
+            --warning: #e3b341;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 13px/1.4 var(--mono);
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* ---------- Page header and footer ---------- */
+
+    /* The width of the page is set by each app. */
+    .page-header {
+        padding-top: 14px;
+    }
+
+    .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .page-header h1 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+
+    /*
+     * Written twice on purpose: browsers without the alt text syntax keep the first line.
+     * The empty alt text after the slash keeps screen readers from reading out the sign.
+     */
+    .page-header h1::before {
+        content: "$ ";
+        content: "$ " / "";
+        color: var(--accent);
+    }
+
+    .subtitle {
+        margin: 2px 0 0;
+        color: var(--muted);
+    }
+
+    .source-link {
+        display: inline-flex;
+        color: var(--muted);
+    }
+
+    .source-link:hover,
+    .source-link:focus-visible {
+        color: var(--accent);
+    }
+
+    .source-link svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    .page-footer {
+        padding-bottom: 20px;
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+
+    /* ---------- Cards ---------- */
+
+    .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 8px 10px 10px;
+    }
+
+    /* No text-transform anywhere. It would change units like dBµV or Ω. */
+    .card h2 {
+        margin: 0 0 2px;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    /* Written twice on purpose, see h1::before. */
+    .card h2::before {
+        content: "# ";
+        content: "# " / "";
+        color: var(--accent);
+    }
+
+    .hint {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+    }
+
+    /* ---------- Input fields ---------- */
+
+    .input-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .input-row label {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 90px;
+        gap: 2px;
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+
+    /* For long entries like "RG-58 (solid PE)". */
+    .input-row label.wide {
+        flex-basis: 170px;
+    }
+
+    .input-row label.checkbox {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: var(--text);
+    }
+
+    input,
+    select {
+        width: 100%;
+        min-width: 0;
+        padding: 3px 6px;
+        font: inherit;
+        color: var(--text);
+        background: var(--background);
+        border: 1px solid var(--control-border);
+        border-radius: 0;
+    }
+
+    input[type="checkbox"] {
+        width: auto;
+        accent-color: var(--accent);
+    }
+
+    input:disabled,
+    select:disabled {
+        opacity: 0.5;
+    }
+
+    input:focus,
+    select:focus {
+        outline: 1px solid var(--accent);
+        outline-offset: -1px;
+        border-color: var(--accent);
+    }
+
+    /* ---------- Buttons ---------- */
+
+    .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .button {
+        padding: 4px 12px;
+        font: inherit;
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--control-border);
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    .button.primary {
+        color: var(--accent);
+        border-color: var(--accent);
+        font-weight: 700;
+    }
+
+    /* For a single sign like ↑ or ↓. */
+    .button.icon {
+        min-width: 2.2em;
+        padding: 1px 4px;
+    }
+
+    .button.small {
+        padding: 1px 6px;
+        font-size: 0.82rem;
+        color: var(--muted);
+    }
+
+    /* Only with a mouse. On touch screens, the hover color would stick after a tap. */
+    @media (hover: hover) {
+        .button:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+    }
+
+    .button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+    }
+
+    /* aria-disabled for buttons that have to keep the focus. */
+    .button:disabled,
+    .button[aria-disabled="true"] {
+        color: var(--muted);
+        border-color: var(--line);
+        cursor: default;
+    }
+
+    .button[aria-busy="true"] {
+        cursor: progress;
+    }
+
+    /* ---------- Messages ---------- */
+
+    /* A message without a variant is an error. */
+    .message {
+        min-height: 1.2em;
+        margin: 2px 0 4px;
+        font-size: 0.82rem;
+        color: var(--error);
+    }
+
+    .message.warning {
+        color: var(--warning);
+    }
+
+    .message.info {
+        color: var(--accent);
+    }
+
+    /* ---------- Touch devices ---------- */
+
+    /* Depends on the input, not on the width, so tablets are included. */
+    @media (hover: none) and (pointer: coarse) {
+        /*
+         * Below 16 px, iOS zooms into the field. Must come after "font: inherit" above, which resets the size.
+         * No app may set font for fields again.
+         */
+        input,
+        select {
+            font-size: 16px;
+        }
+
+        .button {
+            min-width: 44px;
+            min-height: 44px;
+        }
+    }
+
+    /* ---------- Blazor loading screen and error bar (from the project template) ---------- */
+
+    #blazor-error-ui {
+        color-scheme: light only;
+        background: lightyellow;
+        bottom: 0;
+        box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+        display: none;
+        left: 0;
+        padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+    .loading-progress {
+        position: absolute;
+        display: block;
+        width: 8rem;
+        height: 8rem;
+        inset: 20vh 0 auto 0;
+        margin: 0 auto;
+    }
+
+    .loading-progress circle {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+    }
+
+    .loading-progress circle:last-child {
+        stroke: var(--accent);
+        stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+        transition: stroke-dasharray 0.05s ease-in-out;
+    }
+
+    .loading-progress-text {
+        position: absolute;
+        text-align: center;
+        font-weight: bold;
+        inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+    }
+
+    .loading-progress-text:after {
+        content: var(--blazor-load-percentage-text, "Loading");
+    }
+
+    /* ---------- Print ---------- */
+
+    /* The light theme on white paper. What is hidden on paper is decided by each app. */
+    @media print {
+        :root {
+            --background: #ffffff;
+            --card: #ffffff;
+            --muted: #555555;
+            --line: #c8c8c4;
+        }
+
+        .card {
+            break-inside: avoid;
+        }
+    }
+}

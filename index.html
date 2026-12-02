@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terminal style</title>
+    <meta name="description" content="Sample page of the shared terminal style: every part of v1/terminal.css in the light and the dark theme, with the contrast of each color." />
+    <link rel="stylesheet" href="v1/terminal.css" />
+    <link rel="stylesheet" href="sample/sample.css" />
+</head>
+
+<body>
+    <div class="intro">
+        <p class="hint">
+            Every part of v1/terminal.css in the light and in the dark theme.
+            After a change of the style, this page shows the result before it is published.
+            The rules for touch screens, 44 px buttons and 16 px fields, only take effect on a phone or a tablet.
+            The rules for printing are shown by the print preview of the browser.
+        </p>
+        <p class="message" role="status" id="theme-error"></p>
+        <div class="button-row">
+            <button type="button" class="button" id="show-error-bar">show the Blazor error bar</button>
+        </div>
+    </div>
+
+    <div class="themes">
+        <section class="theme" data-theme="light" aria-label="Light theme">
+            <header class="page-header">
+                <div class="title-row">
+                    <h1>terminal-style</h1>
+                    <a class="source-link" href="https://github.com/yannick-korff/terminal-style"
+                       title="Source code on GitHub" aria-label="Source code on GitHub">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark" /></svg>
+                    </a>
+                </div>
+                <p class="subtitle">Light theme</p>
+            </header>
+            <div class="cards"></div>
+            <footer class="page-footer">
+                <p>The footer of the page.</p>
+            </footer>
+        </section>
+
+        <section class="theme" data-theme="dark" aria-label="Dark theme">
+            <header class="page-header">
+                <div class="title-row">
+                    <h1>terminal-style</h1>
+                    <a class="source-link" href="https://github.com/yannick-korff/terminal-style"
+                       title="Source code on GitHub" aria-label="Source code on GitHub">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark" /></svg>
+                    </a>
+                </div>
+                <p class="subtitle">Dark theme</p>
+            </header>
+            <div class="cards"></div>
+            <footer class="page-footer">
+                <p>The footer of the page.</p>
+            </footer>
+        </section>
+    </div>
+
+    <!-- Copied into both themes by sample/sample.js. -->
+    <template id="sample-cards">
+        <section class="card">
+            <h2>Text</h2>
+            <p class="hint">A hint below the title explains the card. Units keep their case: dBµV, MHz, Ω.</p>
+            <p>Normal text in the card.<span class="visually-hidden"> This sentence is only read out by screen readers.</span></p>
+        </section>
+
+        <section class="card">
+            <h2>Input fields</h2>
+            <div class="input-row">
+                <label>
+                    Frequency
+                    <input type="text" value="433.92" inputmode="decimal" />
+                </label>
+                <label>
+                    Unit
+                    <select>
+                        <option>MHz</option>
+                        <option>GHz</option>
+                    </select>
+                </label>
+                <label class="wide">
+                    Cable (label.wide)
+                    <select>
+                        <option>RG-58 (solid PE)</option>
+                        <option>RG-213 (foam PE)</option>
+                    </select>
+                </label>
+            </div>
+            <div class="input-row">
+                <label>
+                    Placeholder
+                    <input type="text" placeholder="50" />
+                </label>
+                <label>
+                    Disabled
+                    <input type="text" value="1.2" disabled />
+                </label>
+                <label>
+                    Disabled
+                    <select disabled>
+                        <option>kHz</option>
+                    </select>
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" checked />
+                    label.checkbox
+                </label>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Buttons</h2>
+            <div class="button-row">
+                <button type="button" class="button primary">.button.primary</button>
+                <button type="button" class="button">.button</button>
+                <button type="button" class="button" disabled>disabled</button>
+                <button type="button" class="button" aria-busy="true">aria-busy</button>
+                <button type="button" class="button icon" aria-label="Move up" aria-disabled="true">↑</button>
+                <button type="button" class="button icon" aria-label="Move down">↓</button>
+                <button type="button" class="button small">.button.small</button>
+                <button type="button" class="button small" aria-disabled="true">aria-disabled</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Messages</h2>
+            <p class="message">.message: The frequency must be greater than 0.</p>
+            <p class="message warning">.message.warning: The distance is in the near field.</p>
+            <p class="message info">.message.info: Added 2 files with 4 pages.</p>
+        </section>
+
+        <section class="card">
+            <h2>Blazor loading circle</h2>
+            <div class="loading-preview">
+                <svg class="loading-progress" aria-hidden="true">
+                    <circle r="40%" cx="50%" cy="50%" />
+                    <circle r="40%" cx="50%" cy="50%" />
+                </svg>
+                <div class="loading-progress-text"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Contrast</h2>
+            <p class="hint">Calculated from the colors of this theme. Text needs 4.5:1, borders of fields and buttons 3:1.</p>
+            <table class="contrast-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Color</th>
+                        <th scope="col">on</th>
+                        <th scope="col">Ratio</th>
+                        <th scope="col">Needed</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </template>
+
+    <svg hidden>
+        <symbol id="github-mark" viewBox="0 0 16 16">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </symbol>
+    </svg>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+
+    <script src="sample/sample.js"></script>
+</body>
+
+</html>

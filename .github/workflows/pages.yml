@@ -12,28 +12,36 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Only reading by default. The rights to publish are given to the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
-  deploy:
+  upload:
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/configure-pages@v6
 
       # Uploads the whole repository. The action leaves out hidden files like .git and .github by itself.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
+  # A separate job, because deploy-pages in the same job often does not find the artifact
+  # that was uploaded just before (https://github.com/actions/deploy-pages/issues/451).
+  # A failed deploy can then also be re-run alone, without a second upload.
+  deploy:
+    needs: upload
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5

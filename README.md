@@ -125,7 +125,7 @@ A change of the style is made in this order:
 
 ## Deployment
 
-Every push to the branch main publishes the repository to GitHub Pages. There is nothing to build, so the files are uploaded as they are. Only the folders `.git` and `.github` are left out.
+Every push to the branch main publishes the repository to GitHub Pages. There is nothing to build, so the files are uploaded as they are. Only hidden files and folders like `.git`, `.github` and `.gitignore` are left out.
 
 The workflow is defined in `.github/workflows/pages.yml`. For the first deployment, GitHub Pages has to be enabled once in the repository under **Settings → Pages → Source: GitHub Actions**.
 
